@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Player UI</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+    font-family: Arial, sans-serif;
+}
+
+/* Player Card */
+.player {
+    width: 340px;
+    background: #0f0f0f;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.6);
+    text-align: center;
+    color: white;
+}
+
+/* Album */
+.album {
+    width: 230px;
+    height: 230px;
+    margin: auto;
+    border-radius: 20px;
+    background: url("music.jpg") center/cover no-repeat;
+    box-shadow: 0 0 25px rgba(255,64,129,0.6);
+}
+
+/* Song Info */
+h2 {
+    margin: 18px 0 6px;
+}
+
+p {
+    margin: 0;
+    font-size: 14px;
+    color: #bbb;
+}
+
+/* Progress Bar */
+.progress {
+    width: 100%;
+    height: 6px;
+    background: #333;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #ff4081, #ff80ab);
+    transition: width 6s linear;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Hide checkbox */
+#play {
+    display: none;
+}
+
+/* Buttons */
+.btn {
+    width: 45px;
+    height: 45px;
+    background: #222;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+    background: #ff4081;
+    transform: scale(1.1);
+}
+
+/* Play Button (Center) */
+.play-btn {
+    width: 65px;
+    height: 65px;
+    background: #ff4081;
+}
+
+/* Play Icon */
+.play-btn::before {
+    content: "";
+    border-style: solid;
+    border-width: 12px 0 12px 18px;
+    border-color: transparent transparent transparent white;
+    margin-left: 4px;
+}
+
+/* Pause Icon */
+#play:checked + .controls .play-btn::before {
+    content: "";
+    width: 6px;
+    height: 26px;
+    background: white;
+    box-shadow: 12px 0 white;
+    border: none;
+    margin: 0;
+}
+
+/* Progress Animation */
+#play:checked ~ .progress span {
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+
+    <div class="album"></div>
+
+    <h2>Dream Beats</h2>
+    <p>Pooja S 🎧</p>
+
+    <input type="checkbox" id="play">
+
+    <div class="progress">
+        <span></span>
+    </div>
+
+    <div class="controls">
+        <!-- Previous -->
+        <div class="btn">⏮</div>
+
+        <!-- Play -->
+        <label for="play" class="btn play-btn"></label>
+
+        <!-- Next -->
+        <div class="btn">⏭</div>
+    </div>
+
+</div>
+
+</body>
+</html>
